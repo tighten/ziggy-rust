@@ -9,7 +9,7 @@ repository = "https://github.com/tighten/ziggy-rust"
 readme = "README.md"
 keywords = ["laravel", "ziggy", "routes", "inertia", "javascript"]
 categories = ["web-programming"]
-include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "CHANGELOG.md", "NOTES.md"]
+include = ["/src/**", "/Cargo.toml", "/README.md", "/LICENSE", "/CHANGELOG.md", "/NOTES.md"]
 
 [lib]
 name = "ziggy"
