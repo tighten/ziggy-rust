@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `ziggy.d.ts` types the `Ziggy` export with `ziggy-js`'s own `Config` type instead of a copy of
+  its shape.
+- README: the runtime-URL snippet no longer reads `window` during Inertia's server-side rendering.
+- README: documents the differences from PHP Ziggy, which were previously only in `NOTES.md`.
+
 ## 0.1.1 - 2026-12-02
 
 - `ziggy.d.ts` now declares the `Ziggy` export of `ziggy.js`, so `import { Ziggy } from './ziggy'`

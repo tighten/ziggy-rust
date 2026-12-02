@@ -38,6 +38,9 @@ impl RawRoute {
     }
 
     /// Whether this is a fallback route, which `Router::fallback` registers on `{fallback}`.
+    ///
+    /// The route list reports a fallback's handler by name like any other route, so it's
+    /// recognized by its URI and methods instead.
     #[must_use]
     pub fn is_fallback(&self) -> bool {
         self.uri.ends_with("{fallback}") && self.methods == ["ANY"]
@@ -127,6 +130,8 @@ pub fn translate(route: &RawRoute) -> Result<ZiggyRoute, TranslateError> {
         if wildcard {
             wheres.push((name.to_owned(), ".*".to_owned()));
         }
+        // Only explicit keys are known: the route list doesn't expose handler argument types, so
+        // other model parameters are left to `ziggy-js`'s default `id`.
         if let Some(field) = field {
             bindings.push((name.to_owned(), field.to_owned()));
         }

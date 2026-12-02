@@ -5,7 +5,16 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": false
+    "skipLibCheck": false,
+    "paths": {
+      "ziggy-js": [
+        "./node_modules/ziggy-js"
+      ]
+    }
   },
-  "files": ["../fixtures/ziggy.d.ts", "types/valid.ts", "types/import.ts"]
+  "files": [
+    "../fixtures/ziggy.d.ts",
+    "types/valid.ts",
+    "types/import.ts"
+  ]
 }

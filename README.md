@@ -129,12 +129,20 @@ or take the URL from the browser at runtime:
 import { useRoute } from 'ziggy-js';
 import { Ziggy } from './ziggy';
 
-export const route = useRoute({
-    ...Ziggy,
-    url: window.location.origin,
-    port: window.location.port ? Number(window.location.port) : null,
-});
+// There's no `window` during Inertia's server-side rendering, so keep the generated URL there.
+export const route = useRoute(
+    typeof window === 'undefined'
+        ? Ziggy
+        : {
+              ...Ziggy,
+              url: window.location.origin,
+              port: window.location.port ? Number(window.location.port) : null,
+          },
+);
 ```
+
+With server-side rendering, absolute URLs rendered on the server still use the generated URL, so
+generate with `--url` for production as well, or use relative URLs.
 
 Relative URLs never contain the host: `route('posts.index', undefined, false)` is `/posts`.
 
@@ -269,6 +277,19 @@ laravel ziggy:generate resources/js/ziggy-admin.js --group=admin
 | `name_uri(handler, uri, name)` | none | An explicit name for one of a handler's URIs. |
 | `output_path(..)` | `resources/js/ziggy.js` | The default output path. |
 | `types(bool)` | `false` | Always write TypeScript declarations. |
+
+## Differences from PHP Ziggy
+
+The generated `ziggy.js` and `ziggy.d.ts` match PHP Ziggy's, except:
+
+- Routes are sorted by name; PHP Ziggy keeps registration order.
+- `ziggy.d.ts` ends with `export declare const Ziggy: import('ziggy-js').Config;` instead of
+  `export {};`, so `import { Ziggy } from './ziggy'` type-checks.
+- With no routes, `routes` is `{}`. PHP Ziggy writes `[]`, which makes `interface RouteList []`
+  invalid TypeScript.
+- `--group` with an unknown group, or `only` and `except` both set, is an error. PHP Ziggy
+  silently falls back to all routes.
+- `bindings` is generated only for parameters with an explicit key, such as `{post:slug}`.
 
 ## Testing
 

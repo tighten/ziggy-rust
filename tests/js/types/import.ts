@@ -9,9 +9,15 @@ route('posts.show', { post: 'hello-world' }, true, Ziggy);
 const bound = useRoute(Ziggy);
 bound('posts.show', { post: 'hello-world' });
 
-const fromBrowser = useRoute({
-    ...Ziggy,
-    url: 'https://example.com',
-    port: null,
-});
+// The README's runtime URL, guarded for server-side rendering.
+declare const window: { location: { origin: string; port: string } } | undefined;
+const fromBrowser = useRoute(
+    typeof window === 'undefined'
+        ? Ziggy
+        : {
+              ...Ziggy,
+              url: window.location.origin,
+              port: window.location.port ? Number(window.location.port) : null,
+          },
+);
 fromBrowser('users.show', { account: 'acme', user: 42 });

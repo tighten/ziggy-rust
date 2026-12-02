@@ -59,16 +59,4 @@ declare module 'ziggy-js' {
     "welcome.show": []
 }
 }
-export declare const Ziggy: {
-  url: string;
-  port: number | null;
-  defaults: Record<string, string | number>;
-  routes: Record<string, {
-    uri: string;
-    methods: ('GET' | 'HEAD' | 'POST' | 'PATCH' | 'PUT' | 'OPTIONS' | 'DELETE')[];
-    domain?: string;
-    parameters?: string[];
-    bindings?: Record<string, string>;
-    wheres?: Record<string, string>;
-  }>;
-};
+export declare const Ziggy: import('ziggy-js').Config;
