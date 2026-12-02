@@ -115,21 +115,58 @@ export const route = useRoute(Ziggy);
 ### The application URL
 
 `ziggy.js` contains the URL from `APP_URL` at the moment you ran `ziggy:generate`, so a file
-generated on your machine builds absolute URLs like `http://localhost:8000/posts`. Either
-generate the file for the environment you deploy to:
+generated on your machine builds absolute URLs like `http://localhost:8000/posts`. There are three
+ways to get the right URL in production.
+
+**With Inertia, share the running application's URL** (recommended). It's correct in every
+environment, in the browser and during server-side rendering. Add it to your shared props:
+
+```rust
+// src/http/middleware/handle_inertia_requests.rs
+async fn share(&self, request: &Request) -> laravel::Result<Props> {
+    Ok(props! {
+        // ...
+        appUrl => laravel::config().app.url.clone(),
+    })
+}
+```
+
+Then use it in a hook of your own, in place of `useRoute`:
+
+```ts
+// resources/js/routes.ts
+import { usePage } from '@inertiajs/react'; // or '@inertiajs/vue3'
+import { useRoute } from 'ziggy-js';
+import { Ziggy } from './ziggy';
+
+export function useAppRoute() {
+    const { appUrl } = usePage<{ appUrl: string }>().props;
+    const port = new URL(appUrl).port;
+
+    return useRoute({ ...Ziggy, url: appUrl, port: port ? Number(port) : null });
+}
+```
+
+```tsx
+const route = useAppRoute();
+
+<a href={route('posts.show', post)}>{post.title}</a>
+```
+
+**Generate the file for the environment you deploy to**, for example in your build step:
 
 ```bash
 laravel ziggy:generate --url=https://example.com
 ```
 
-or take the URL from the browser at runtime:
+**Without Inertia, take the URL from the browser:**
 
 ```ts
 // resources/js/routes.ts
 import { useRoute } from 'ziggy-js';
 import { Ziggy } from './ziggy';
 
-// There's no `window` during Inertia's server-side rendering, so keep the generated URL there.
+// Keep the generated URL wherever there's no `window`, such as server-side rendering.
 export const route = useRoute(
     typeof window === 'undefined'
         ? Ziggy
@@ -140,9 +177,6 @@ export const route = useRoute(
           },
 );
 ```
-
-With server-side rendering, absolute URLs rendered on the server still use the generated URL, so
-generate with `--url` for production as well, or use relative URLs.
 
 Relative URLs never contain the host: `route('posts.index', undefined, false)` is `/posts`.
 

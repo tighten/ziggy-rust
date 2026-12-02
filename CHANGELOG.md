@@ -4,7 +4,8 @@
 
 - `ziggy.d.ts` types the `Ziggy` export with `ziggy-js`'s own `Config` type instead of a copy of
   its shape.
-- README: the runtime-URL snippet no longer reads `window` during Inertia's server-side rendering.
+- README: with Inertia, take the URL from a shared `appUrl` prop, which is right in the browser and
+  during server-side rendering. The browser-only snippet no longer reads `window` on the server.
 - README: documents the differences from PHP Ziggy, which were previously only in `NOTES.md`.
 
 ## 0.1.1 - 2026-12-02
