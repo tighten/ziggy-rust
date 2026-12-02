@@ -51,6 +51,10 @@ impl Ziggy {
     }
 
     /// The `ziggy.d.ts` declarations that `ziggy:generate --types` writes.
+    ///
+    /// Unlike PHP Ziggy's, they also declare the `Ziggy` export of `ziggy.js`. TypeScript reads
+    /// `import { Ziggy } from './ziggy'` against this file, since it sits next to `ziggy.js`.
+    /// `ziggy-js` doesn't export its `Config` type, so the declaration repeats its shape.
     #[must_use]
     pub fn to_types(&self) -> String {
         let routes = Json::Object(
@@ -67,7 +71,19 @@ impl Ziggy {
              declare module 'ziggy-js' {{\n  \
              interface RouteList {list}\n\
              }}\n\
-             export {{}};\n"
+             export declare const Ziggy: {{\n  \
+             url: string;\n  \
+             port: number | null;\n  \
+             defaults: Record<string, string | number>;\n  \
+             routes: Record<string, {{\n    \
+             uri: string;\n    \
+             methods: ('GET' | 'HEAD' | 'POST' | 'PATCH' | 'PUT' | 'OPTIONS' | 'DELETE')[];\n    \
+             domain?: string;\n    \
+             parameters?: string[];\n    \
+             bindings?: Record<string, string>;\n    \
+             wheres?: Record<string, string>;\n  \
+             }}>;\n\
+             }};\n"
         )
     }
 

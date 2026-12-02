@@ -99,13 +99,44 @@ route('posts.index', { page: 2 }, undefined, Ziggy);     // 'http://localhost/po
 route('files.show', { path: 'a/b.txt' }, undefined, Ziggy); // 'http://localhost/files/a/b.txt'
 ```
 
-To avoid passing `Ziggy` every time, make it global:
+To avoid passing `Ziggy` every time, make a `route()` bound to it in a module of your own, and
+import `route` from there:
 
 ```ts
+// resources/js/routes.ts
+import { useRoute } from 'ziggy-js';
 import { Ziggy } from './ziggy';
 
-globalThis.Ziggy = Ziggy;
+export const route = useRoute(Ziggy);
 ```
+
+(Despite its name, `useRoute` isn't a React hook and works anywhere.)
+
+### The application URL
+
+`ziggy.js` contains the URL from `APP_URL` at the moment you ran `ziggy:generate`, so a file
+generated on your machine builds absolute URLs like `http://localhost:8000/posts`. Either
+generate the file for the environment you deploy to:
+
+```bash
+laravel ziggy:generate --url=https://example.com
+```
+
+or take the URL from the browser at runtime:
+
+```ts
+// resources/js/routes.ts
+import { useRoute } from 'ziggy-js';
+import { Ziggy } from './ziggy';
+
+export const route = useRoute({
+    ...Ziggy,
+    url: window.location.origin,
+    port: window.location.port ? Number(window.location.port) : null,
+});
+```
+
+Relative URLs never contain the host: `route('posts.index', undefined, false)` is `/posts`.
 
 Everything else in the [`ziggy-js` documentation](https://github.com/tighten/ziggy#usage) works
 the same: `route().current()`, `route().has()`, `route().params`, and so on.
@@ -166,9 +197,10 @@ setup({ el, App, props, plugin }) {
 
 ### TypeScript
 
-`laravel ziggy:generate --types` writes `ziggy.d.ts`, which gives `route()` autocompletion for your
-route names and parameters. To make unknown route names a type error, opt in to strict route
-names:
+If you use TypeScript, generate with `--types`. `laravel ziggy:generate --types` writes `ziggy.d.ts`
+next to `ziggy.js`. It types the `Ziggy` export, so `import { Ziggy } from './ziggy'` type-checks
+without `allowJs`, and it gives `route()` autocompletion for your route names and parameters. To
+make unknown route names a type error, opt in to strict route names:
 
 ```ts
 declare module 'ziggy-js' {

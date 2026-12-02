@@ -110,6 +110,10 @@ Confirmed from `src/Ziggy.php`, `src/Output/File.php`, `src/Output/Types.php`:
 Differences from PHP Ziggy, all deliberate:
 
 - Routes are sorted by name (spec); PHP keeps registration order.
+- `ziggy.d.ts` ends with `export declare const Ziggy: {..}` instead of `export {};`. TypeScript
+  reads `import { Ziggy } from './ziggy'` against the `.d.ts` next to `ziggy.js`, so without it
+  the import fails. `ziggy-js` doesn't export its `Config` type, so the declaration repeats its
+  shape; the CI job against the newest `ziggy-js` catches drift.
 - With no routes, `routes` is `{}` (PHP writes `[]`, which makes `interface RouteList []` invalid).
 - `--group` with an unknown group, or `only` and `except` both set, is an error; PHP silently
   falls back to all routes.

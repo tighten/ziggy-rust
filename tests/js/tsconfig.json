@@ -7,5 +7,5 @@
     "noEmit": true,
     "skipLibCheck": false
   },
-  "files": ["../fixtures/ziggy.d.ts", "types/valid.ts"]
+  "files": ["../fixtures/ziggy.d.ts", "types/valid.ts", "types/import.ts"]
 }
