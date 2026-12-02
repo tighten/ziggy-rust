@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "files": ["../fixtures/ziggy.d.ts", "types/misspelled.ts"]
+}

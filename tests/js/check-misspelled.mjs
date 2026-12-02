@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 
 const result = spawnSync(
     'npx',
-    ['tsc', '--noEmit', '--strict', '--moduleResolution', 'Bundler', '--module', 'ESNext', '../fixtures/ziggy.d.ts', 'types/misspelled.ts'],
+    ['tsc', '--noEmit', '-p', 'tsconfig.misspelled.json'],
     { encoding: 'utf8' },
 );
 
