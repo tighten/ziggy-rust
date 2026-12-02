@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-12-02
 
 - `ziggy.d.ts` types the `Ziggy` export with `ziggy-js`'s own `Config` type instead of a copy of
   its shape.
