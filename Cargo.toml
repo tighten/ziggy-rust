@@ -1,0 +1,18 @@
+[package]
+name = "tighten-ziggy"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Use your Laravel Rust routes in JavaScript with Ziggy."
+license = "MIT"
+repository = "https://github.com/tighten/ziggy-rust"
+readme = "README.md"
+keywords = ["laravel", "ziggy", "routes", "inertia", "javascript"]
+categories = ["web-programming"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "CHANGELOG.md", "NOTES.md"]
+
+[lib]
+name = "ziggy"
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false }
