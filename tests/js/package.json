@@ -1,0 +1,13 @@
+{
+  "name": "tighten-ziggy-js-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test && npm run types",
+    "types": "tsc --noEmit -p tsconfig.json && node check-misspelled.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "ziggy-js": "^2.6.0"
+  }
+}
