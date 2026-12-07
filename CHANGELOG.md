@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 - 2026-12-07
+
+- Requires Laravel Rust 0.2. Applications still on Laravel Rust 0.1 should stay on 0.1.x of this
+  crate.
+
 ## 0.1.2 - 2026-12-02
 
 - `ziggy.d.ts` types the `Ziggy` export with `ziggy-js`'s own `Config` type instead of a copy of

@@ -1,6 +1,6 @@
 [package]
 name = "tighten-ziggy"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Use your Laravel Rust routes in JavaScript with Ziggy."
@@ -15,4 +15,4 @@ include = ["/src/**", "/Cargo.toml", "/README.md", "/LICENSE", "/CHANGELOG.md"]
 name = "ziggy"
 
 [dependencies]
-laravel-rust = { version = "0.1.4", default-features = false }
+laravel-rust = { version = "0.2.0", default-features = false }
