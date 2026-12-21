@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-12-21
+
+- Requires Laravel Rust 0.4. Applications still on Laravel Rust 0.2 should stay on 0.2.x of this
+  crate.
+
 ## 0.2.0 - 2026-12-07
 
 - Requires Laravel Rust 0.2. Applications still on Laravel Rust 0.1 should stay on 0.1.x of this
